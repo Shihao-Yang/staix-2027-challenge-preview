@@ -80,11 +80,12 @@ footer { background: #f2f5f3; border-top: 1px solid var(--line); }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .wrap { width: calc(100% - 36px); }
-  .mast-inner { min-height: 58px; }
-  .brand { font-size: 20px; gap: 5px; }
+  .mast-inner { display: grid; grid-template-columns: 1fr auto; min-height: 64px; padding: 7px 0; }
+  .brand { grid-area: 1 / 1; font-size: 20px; line-height: 1; gap: 5px; }
   .brand img { width: 30px; height: 30px; }
-  .review { gap: 9px; font-size: 12px; }
-  .review a { padding: 6px 8px; }
+  .review { display: contents; font-size: 12px; }
+  .review > span { grid-area: 2 / 1; padding-left: 35px; line-height: 1.1; }
+  .review a { grid-area: 1 / 2 / 3 / 3; padding: 7px 10px; white-space: nowrap; }
   .hero-inner { position: relative; display: block; padding: 26px 0; }
   h1 { max-width: 77%; font-size: clamp(40px, 9.2vw, 54px); }
   .event { font-size: 13px; margin: 0 0 13px; }
