@@ -1,71 +1,395 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>STAI-X 2027 Data Challenge | Committee preview</title>
-<meta name="description" content="Committee preview of the STAI-X 2027 pharmaceutical stock prediction and AI agent challenges.">
-<link rel="icon" href="assets/stai-x.webp"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">Skip to challenge details</a>
-<header class="mast">
-<div class="wrap mast-inner"><a class="brand" href="https://statsupai.org/"><img src="assets/statsupai.webp" width="38" height="38" alt=""><span>StatsUpAI</span></a>
-<div class="review"><span>Committee preview</span><a href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview">Email feedback <span aria-hidden="true">↗</span></a>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STAI-X Challenge 2027 | Committee preview</title>
+<link href="assets/staix-logo.png" rel="icon" type="image/png"/>
+
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Inter:wght@400;600;700;800&amp;family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css?v=2027-footer" rel="stylesheet"/>
+<style>
+        :root {
+            --ink: #1d2528;
+            --muted: #5f6769;
+            --paper: #fbf7ef;
+            --panel: rgba(255, 252, 246, 0.86);
+            --line: rgba(29, 37, 40, 0.13);
+            --blue: #315f86;
+            --blue-dark: #1f486d;
+            --gold: #b58b2f;
+            --wash: #e8f0f3;
+        }
+
+        h1, h2, h3, .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            box-shadow: 0 24px 80px rgba(31, 72, 109, 0.10);
+            backdrop-filter: blur(20px);
+        }
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            background:
+                linear-gradient(120deg, rgba(255,255,255,0.42), transparent 32%),
+                radial-gradient(circle at top right, rgba(49, 95, 134, 0.09), transparent 38%);
+        }
+        .glass-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .section-heading {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin-bottom: 24px;
+        }
+        .section-heading::after {
+            content: "";
+            width: 72px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+
+        .award-card {
+            background: rgba(255, 255, 255, 0.52);
+            border-radius: 22px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            min-height: 170px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .award-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(31, 72, 109, 0.10);
+        }
+        .award-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+            margin-bottom: 8px;
+        }
+        .award-card p {
+            font-size: 0.98rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .step-item:last-child { border-bottom: none; }
+        .step-num {
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            background: transparent;
+            color: var(--blue);
+            border-radius: 50%;
+            border: 1px solid rgba(49, 95, 134, 0.35);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 1px;
+        }
+
+        code.inline-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+            background: rgba(49, 95, 134, 0.10);
+            color: var(--blue-dark);
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.95rem;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+        .styled-table thead tr {
+            background: var(--ink);
+            color: #fffaf0;
+        }
+        .styled-table th {
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .styled-table td {
+            padding: 14px 18px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+            background: rgba(255,255,255,0.5);
+        }
+        .styled-table tbody tr:last-child td { border-bottom: none; }
+        .styled-table tbody tr:hover td { background: rgba(232, 240, 243, 0.82); }
+        .styled-table td strong { color: var(--blue-dark); }
+
+        .limit-card {
+            background: rgba(255,255,255,0.56);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+        .limit-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 6px;
+        }
+        .limit-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .integrity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .integrity-item:last-child { border-bottom: none; }
+        .integrity-dot {
+            width: 8px; height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .rules-list { padding-left: 20px; margin: 8px 0 12px; }
+        .rules-list li {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 6px;
+        }
+        .rules-list li::marker { color: var(--gold); }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+        .accent-em {
+            font-style: normal;
+            color: var(--blue);
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: -0.035em;
+        }
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--ink);
+            color: #fff !important;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.25s ease;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 28px;
+            border: 1.5px solid rgba(49, 95, 134, 0.35);
+            color: var(--blue-dark) !important;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.25s ease;
+            background: rgba(255,255,255,0.42);
+        }
+        .btn-outline:hover { border-color: var(--blue); background: var(--wash); }
+        .rule-note {
+            border-left: 1px solid var(--gold);
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+    
+    
+    </style>
+
+<meta content="noindex,nofollow" name="robots"/><meta content="Committee preview of the STAI-X 2027 pharmaceutical stock prediction and AI agent challenges." name="description"/></head>
+<body class="text-gray-900 flex flex-col min-h-screen">
+<nav class="glass-nav fixed top-0 w-full z-50">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<img alt="STAI-X Logo" class="h-10 w-auto" src="assets/staix-logo.png"/>
+<span class="text-2xl font-semibold tracking-tight text-gray-900">STAI-X 2027</span>
+</div>
+<!-- Hamburger (mobile only) -->
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="lg:hidden flex flex-col gap-1.5 p-2" id="nav-toggle">
+<span class="block w-6 h-0.5 bg-gray-700 rounded"></span>
+<span class="block w-6 h-0.5 bg-gray-700 rounded"></span>
+<span class="block w-6 h-0.5 bg-gray-700 rounded"></span>
+</button>
+<!-- Desktop links (hidden below lg) -->
+<div class="hidden lg:flex items-center gap-x-6 text-sm font-medium text-gray-600 leading-tight text-center">
+<a class="nav-link hover:text-gray-900" href="https://statsupai.org/STAIX2027/index.html">Home</a>
+<a class="nav-link text-[#4682B4]" href="#main">Challenge</a>
+<a class="nav-link hover:text-gray-900" href="https://statsupai.org/STAIX2027/organizers.html">Organizers</a>
+<div class="relative group">
+<button aria-controls="cfp-desktop-menu" class="nav-link cursor-pointer" type="button">Call for Papers<br/>&amp; Late-Breaking Extended Abstracts ▾</button>
+<div class="absolute left-0 top-full hidden group-hover:block group-focus-within:block pt-2 z-50" id="cfp-desktop-menu">
+<div class="bg-white rounded-lg shadow-lg border border-gray-100 min-w-[180px]">
+<a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#4682B4] rounded-t-lg" href="https://statsupai.org/STAIX2027/call-for-papers.html">Call for Papers &amp; Late-Breaking Extended Abstracts</a>
+<a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#4682B4]" href="https://statsupai.org/STAIX2027/submission-guide.html">Submission Guide</a>
+<a class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#4682B4] rounded-b-lg" href="https://statsupai.org/STAIX2027/faq.html">FAQ</a>
 </div>
 </div>
-</header>
-<main id="main">
-<div class="hero">
-<div class="wrap hero-inner">
+</div>
+<a class="nav-link text-gray-500 hover:text-gray-600" href="mailto:staix.contact@gmail.com">Contact</a>
+</div>
+</div>
+<!-- Mobile menu (hidden at lg+) -->
+<div class="lg:hidden px-6 text-sm font-medium text-gray-600" id="mobile-menu">
+<a class="block py-2 nav-link" href="https://statsupai.org/STAIX2027/index.html">Home</a>
+<a class="block py-2 nav-link text-[#4682B4]" href="#main">Challenge</a>
+<a class="block py-2 nav-link" href="https://statsupai.org/STAIX2027/organizers.html">Organizers</a>
 <div>
-<p class="event">August 6–7, 2027  ·  University of Chicago</p>
-<h1>STAI-X 2027<br>Data Challenge</h1>
-<p class="intro">Forecast tomorrow’s pharmaceutical stock returns, or build an AI agent that helps editors review statistical papers. The two challenges have different submission deadlines and judging procedures.</p>
-</div><img class="mark" src="assets/stai-x.webp" width="338" height="293" alt="STAI-X conference logo">
+<button aria-controls="cfp-mobile-menu" aria-expanded="false" class="mobile-submenu-toggle w-full text-left py-2 nav-link flex justify-between items-center" type="button">
+                    Call for Papers &amp; Late-Breaking Extended Abstracts
+                    <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="mobile-submenu pl-4" id="cfp-mobile-menu">
+<a class="block py-2 nav-link" href="https://statsupai.org/STAIX2027/call-for-papers.html">Call for Papers &amp; Late-Breaking Extended Abstracts</a>
+<a class="block py-2 nav-link" href="https://statsupai.org/STAIX2027/submission-guide.html">Submission Guide</a>
+<a class="block py-2 nav-link" href="https://statsupai.org/STAIX2027/faq.html">FAQ</a>
 </div>
 </div>
-<div class="wrap">
-<section class="challenge-list" aria-labelledby="tracks">
-<h2 id="tracks">The challenges</h2>
-<div class="choices"><a class="challenge blue" href="#stock-prediction">
-<h3>Pharmaceutical Stock Prediction <span aria-hidden="true">↗</span></h3>
-<p>Each trading day, forecast the next close-to-close return for 60 U.S. pharmaceutical stocks before the market opens. Give a point forecast and a 50% prediction interval for every stock. Choose your own data sources, build the model, and update it as live results arrive.</p></a><a class="challenge clay" href="#ai-agent">
-<h3>AI Agent Challenge <span aria-hidden="true">↗</span></h3>
-<p>Build an agent that evaluates statistics and biostatistics papers. Editors need to know which results they can verify, whether the reasoning supports the claims, and what the paper contributes. Your agent should give editors evidence they can check and identify questions that need a specialist.</p></a>
+<a class="block py-2 nav-link text-gray-500" href="mailto:staix.contact@gmail.com">Contact</a>
 </div>
-</section>
-<div class="reader">
-<aside>
-<details class="mobile-contents"><summary>On this page</summary>
-<nav aria-label="Page sections"><a href="#awards">Awards</a><a href="#participation">How to participate</a><a href="#dates">Key dates</a><a href="#stock-prediction">Stock prediction</a><a href="#ai-agent">AI Agent Challenge</a><a href="#agent-submission">Agent submission</a><a href="#stock-list">Stock list</a>
 </nav>
-</details>
-<div class="desktop-contents">
-<h2>On this page</h2>
-<nav aria-label="Page sections"><a href="#awards">Awards</a><a href="#participation">How to participate</a><a href="#dates">Key dates</a><a href="#stock-prediction">Stock prediction</a><a href="#ai-agent">AI Agent Challenge</a><a href="#agent-submission">Agent submission</a><a href="#stock-list">Stock list</a>
+<!-- Floating section rail (desktop only) -->
+<nav aria-label="Page sections" class="section-rail" id="section-rail">
+<ul>
+<li><a data-target="problem" href="#problem"><span aria-hidden="true" class="dot"></span><span class="label">Problem Statement</span></a></li>
+<li><a data-target="awards" href="#awards"><span aria-hidden="true" class="dot"></span><span class="label">Awards Summary</span></a></li>
+<li><a data-target="participation" href="#participation"><span aria-hidden="true" class="dot"></span><span class="label">How to Participate</span></a></li>
+<li><a data-target="dates" href="#dates"><span aria-hidden="true" class="dot"></span><span class="label">Key Dates</span></a></li>
+<li><a data-target="rules" href="#rules"><span aria-hidden="true" class="dot"></span><span class="label">Participant Rules</span></a></li>
+</ul>
 </nav>
+<main class="flex-grow max-w-7xl mx-auto px-6 md:px-12 mt-24 mb-24 w-full" id="main">
+<div class="space-y-12">
+<!-- Hero -->
+<section class="scroll-mt-28">
+<div class="glass-card p-8 md:p-12 text-center max-w-5xl mx-auto">
+<span class="hero-eyebrow">STAI-X 2027 · University of Chicago, Chicago, IL · August 6–7, 2027</span>
+<h1 class="hero-title text-4xl md:text-5xl lg:text-6xl font-bold text-gray-950 leading-tight mb-5">
+                        STAI-X Challenge 2027
+                    </h1>
+<p class="text-base md:text-lg font-semibold text-[#4682B4] mb-5">Committee preview</p>
+<p class="text-lg text-gray-700 leading-relaxed mb-8 max-w-3xl mx-auto">Forecast tomorrow’s pharmaceutical stock returns, or build an AI agent that helps editors review statistical papers.</p>
+<div class="flex flex-wrap gap-3 justify-center">
+<a class="btn-outline" href="#participation">How to Participate</a>
+<a class="btn-outline" href="#problem">View Challenges</a>
+<a class="btn-outline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview">Email Feedback</a>
 </div>
-</aside>
-<div class="copy">
-<section id="awards" class="reading-section" aria-labelledby="awards-title">
-<header class="section-header">
-<h2 id="awards-title">Awards</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Awards" aria-label="Email feedback on Awards">Comment by email</a>
-</header>
-<p><strong>Stock prediction. </strong>Mean absolute error determines the forecast leaderboard. For the main award, the committee also considers the team’s work in obtaining data and building, testing, and improving its model. A submission that simply relays an existing service’s forecasts does not qualify for the main award. The committee may give a separate award for creative or efficient use of AI.</p>
-<p><strong>AI agents. </strong>An expert panel selects finalists, reviews their demonstrations, and runs selected agents on evaluation papers. All three tiers count. The panel gives particular attention to how well the agent explains a paper’s contribution and significance. The panel decides awards and any honorable mentions by discussion.</p>
+</div>
 </section>
-<section id="participation" class="reading-section" aria-labelledby="participation-title">
-<header class="section-header">
-<h2 id="participation-title">How to participate</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20How%20to%20participate" aria-label="Email feedback on How to participate">Comment by email</a>
-</header>
-<p><strong>Register your team. </strong>Read the rules for your challenge and register before your first submission. Individuals and teams of up to four people worldwide may enter. Each person may use one competition account. Multiple accounts disqualify affiliated submissions. Enter the final team roster when you register. Membership is fixed after registration. Only registered teams are eligible for ranking and awards. Sponsor employees, organizers, and reviewers may enter for exhibition only.</p>
-<p><strong>Prepare your entry. </strong>After registering, join the competition for your challenge. Forecasting teams use the practice data and submission template in an unscored rehearsal. Agent teams use the sample papers and review template to test a complete run before submitting their code and demonstration.</p>
-<p>Registration and submission links will be posted here. For questions, email <a href="mailto:staix.contact@gmail.com">staix.contact@gmail.com</a>.</p>
+<!-- Problem Statement -->
+<section class="scroll-mt-28" id="problem">
+<div class="glass-card p-8 md:p-10">
+<h2 class="section-heading">Problem Statement</h2>
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
+<p>The two challenges have different submission deadlines and judging procedures.</p>
+</div>
+<div class="grid gap-4 md:grid-cols-2 mt-6"><a class="award-card block" href="#stock-prediction"><h3>Pharmaceutical Stock Prediction</h3><p>Each trading day, forecast the next close-to-close return for 60 U.S. pharmaceutical stocks before the market opens. Give a point forecast and a 50% prediction interval for every stock. Choose your own data sources, build the model, and update it as live results arrive.</p></a><a class="award-card block" href="#ai-agent"><h3>AI Agent Challenge</h3><p>Build an agent that evaluates statistics and biostatistics papers. Editors need to know which results they can verify, whether the reasoning supports the claims, and what the paper contributes. Your agent should give editors evidence they can check and identify questions that need a specialist.</p></a></div></div>
 </section>
-<section id="dates" class="reading-section" aria-labelledby="dates-title">
-<header class="section-header">
-<h2 id="dates-title">Key dates</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Key%20dates" aria-label="Email feedback on Key dates">Comment by email</a>
-</header>
+<!-- Awards Summary -->
+<section aria-labelledby="awards-title" class="scroll-mt-28" id="awards">
+<div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="awards-title">Awards Summary</h2>
+
+<div class="grid gap-4 md:grid-cols-2"><div class="award-card"><h3>Stock prediction</h3><p>Mean absolute error determines the forecast leaderboard. For the main award, the committee also considers the team’s work in obtaining data and building, testing, and improving its model. A submission that simply relays an existing service’s forecasts does not qualify for the main award. The committee may give a separate award for creative or efficient use of AI.</p></div><div class="award-card"><h3>AI agents</h3><p>An expert panel selects finalists, reviews their demonstrations, and runs selected agents on evaluation papers. All three tiers count. The panel gives particular attention to how well the agent explains a paper’s contribution and significance. The panel decides awards and any honorable mentions by discussion.</p></div></div>
+
+<p class="mt-6"><a aria-label="Email feedback on Awards" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Awards">Comment by email</a></p>
+</div>
+</section>
+<!-- How to Participate -->
+<section aria-labelledby="participation-title" class="scroll-mt-28" id="participation">
+<div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="participation-title">How to Participate</h2>
+
+<div>
+<div class="step-item"><span class="step-num">1</span><p><strong>Register your team. </strong>Read the rules for your challenge and register before your first submission. Individuals and teams of up to four people worldwide may enter. Each person may use one competition account. Multiple accounts disqualify affiliated submissions. Enter the final team roster when you register. Membership is fixed after registration. Only registered teams are eligible for ranking and awards. Sponsor employees, organizers, and reviewers may enter for exhibition only.</p></div>
+
+<div class="step-item"><span class="step-num">2</span><p><strong>Prepare your entry. </strong>After registering, join the competition for your challenge. Forecasting teams use the practice data and submission template in an unscored rehearsal. Agent teams use the sample papers and review template to test a complete run before submitting their code and demonstration.</p></div>
+
+<div class="step-item"><span class="step-num">3</span><p>Registration and submission links will be posted here. For questions, email <a href="mailto:staix.contact@gmail.com">staix.contact@gmail.com</a>.</p></div>
+</div>
+
+<p class="mt-6"><a aria-label="Email feedback on How to participate" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20How%20to%20participate">Comment by email</a></p>
+</div>
+</section>
+<!-- Key Dates -->
+<section aria-labelledby="dates-title" class="scroll-mt-28" id="dates">
+<div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="dates-title">Key Dates</h2>
+
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
 <p>The challenge schedules below are proposed. All dates are in 2027. Registration and final deadlines shown with a time use UTC. Daily stock forecast submissions follow New York time.</p>
-<h3>Pharmaceutical Stock Prediction</h3>
-<div class="table-wrap">
-<table>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Pharmaceutical Stock Prediction</h3>
+
+<div class="overflow-x-auto rounded-xl">
+<table class="styled-table">
 <thead>
 <tr>
 <th scope="col">Date</th>
@@ -104,9 +428,11 @@
 </tbody>
 </table>
 </div>
-<h3>AI Agent Challenge</h3>
-<div class="table-wrap">
-<table>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">AI Agent Challenge</h3>
+
+<div class="overflow-x-auto rounded-xl">
+<table class="styled-table">
 <thead>
 <tr>
 <th scope="col">Date</th>
@@ -137,60 +463,113 @@
 </tbody>
 </table>
 </div>
-<h3>Conference presentations</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Conference presentations</h3>
+
 <p>Both challenges conclude with presentations and discussion at STAI-X 2027, August 6–7 at the University of Chicago.</p>
+</div>
+
+<p class="mt-6"><a aria-label="Email feedback on Key dates" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Key%20dates">Comment by email</a></p>
+</div>
 </section>
-<section id="stock-prediction" class="reading-section" aria-labelledby="stock-prediction-title">
-<header class="section-header">
-<h2 id="stock-prediction-title">Pharmaceutical Stock Prediction</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Pharmaceutical%20Stock%20Prediction" aria-label="Email feedback on Pharmaceutical Stock Prediction">Comment by email</a>
-</header>
-<h3>What to predict</h3>
+<!-- Participant Rules -->
+<section class="scroll-mt-28" id="rules"><div class="glass-card p-8 md:p-10">
+<h2 class="section-heading">Participant Rules</h2>
+
+<a class="text-[#315f86] font-semibold hover:underline block py-1" href="#stock-prediction">Pharmaceutical Stock Prediction</a>
+
+<a class="text-[#315f86] font-semibold hover:underline block py-1" href="#ai-agent">AI Agent Challenge</a>
+
+<a class="text-[#315f86] font-semibold hover:underline block py-1" href="#agent-submission">AI Agent Materials and Submission</a>
+
+<a class="text-[#315f86] font-semibold hover:underline block py-1" href="#stock-list">Pharmaceutical Stock List</a>
+</div></section><section aria-labelledby="stock-prediction-title" class="scroll-mt-28" id="stock-prediction"><div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="stock-prediction-title">Pharmaceutical Stock Prediction</h2>
+
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
+<h3 class="text-xl font-bold text-gray-900 pt-3">What to predict</h3>
+
 <p>For each stock, predict the simple return from the preceding trading session’s adjusted close to the target session’s adjusted close. Divide the latter price by the former and subtract one. Adjusted prices are in U.S. dollars and account for splits and cash dividends. Returns are unitless.</p>
+
 <p>Use decimal fractions with exactly four decimal places for the point forecast and both interval endpoints. For example, a gain of 2% is 0.0200 and a loss of 1% is −0.0100. One unit in the fourth decimal place is one basis point. Organizers compute realized returns from the available price precision and round to the nearest basis point for scoring.</p>
-<h3>Data and daily submissions</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Data and daily submissions</h3>
+
 <p>The basket is fixed at 60 stocks, listed at the end of this page. Teams receive one year of adjusted prices and returns where available to check their calculations. You may use longer histories, other sources, and additional predictors. Yahoo Finance historical adjusted closes are the proposed reference for calibration and scoring. The organizers will confirm the price source before live forecasting.</p>
+
 <p>After the market closes, update your model and forecast the next session. Submit your forecasts and the code that generated them together, with brief run instructions. You may automate collection, model runs, and delivery. Be prepared to explain your team’s modeling decisions.</p>
+
 <p>The proposed window is 5:00 p.m. on the calendar evening before the target session through 8:00 a.m. on the target date, New York time. For a Monday session, the window opens Sunday evening. The latest revision received in the window counts.</p>
+
 <p><strong>Daily file. </strong>The proposed format is predictions/YYYY-MM-DD.csv with one row per stock. Use the official ticker and trading date. The q25 and q75 columns give the 25th and 75th percentiles of the return distribution. A sample row follows.</p>
-<pre><code>target_date,ticker,prediction,q25,q75
+
+<pre class="overflow-x-auto rounded-xl bg-white/60 p-4 text-sm"><code>target_date,ticker,prediction,q25,q75
 2027-03-01,PFE,0.0010,-0.0120,0.0140</code></pre>
-<h3>Scoring</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Scoring</h3>
+
 <p>Mean absolute error (MAE) is the average absolute difference between forecast and realized returns. Each stock on each trading day receives equal weight. Lower MAE ranks higher. A missing point forecast receives 0.0000 as its prediction.</p>
+
 <p>For the central 50% intervals, organizers report the share of realized returns inside the intervals and their average width. At comparable coverage near 50%, narrower intervals are more informative. The committee is considering how interval performance will enter award decisions.</p>
-<h3>Report, Novelty, and Award</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Report, Novelty, and Award</h3>
+
 <p>For award review, explain which data you selected, how you turned them into predictors, and what you learned from live forecasts. Describe how the model changed during the competition. Disclose which AI tools you used, what they did, and which decisions your team made.</p>
-</section>
-<section id="ai-agent" class="reading-section" aria-labelledby="ai-agent-title">
-<header class="section-header">
-<h2 id="ai-agent-title">AI Agent Challenge</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20AI%20Agent%20Challenge" aria-label="Email feedback on AI Agent Challenge">Comment by email</a>
-</header>
+</div>
+
+<p class="mt-6"><a aria-label="Email feedback on Pharmaceutical Stock Prediction" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Pharmaceutical%20Stock%20Prediction">Comment by email</a></p>
+</div></section><section aria-labelledby="ai-agent-title" class="scroll-mt-28" id="ai-agent"><div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="ai-agent-title">AI Agent Challenge</h2>
+
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
 <p>Each run starts with one paper, its available supporting materials, and a specified stage of editorial review. The agent returns a readable review and structured evidence. Editors and associate editors make the editorial decisions.</p>
-<h3>Three required tiers</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Three required tiers</h3>
+
 <p><strong>Tier 1. Quality and reproducibility. </strong>Check the writing and look for inconsistencies across the text, tables, figures, and reported results. When code and data are available, rerun the analysis and compare each target with the reported value. Account for every target. Distinguish a failed reproduction from missing materials, restricted access, an environment failure, or an inapplicable check. For a theory paper, check simulations if provided. If only synthetic data are available, explain what they let you verify.</p>
+
 <p><strong>Tier 2. Scientific quality screening. </strong>Identify incomprehensible or egregiously low-quality “slop” research. State the scientific criteria the agent uses. Check whether the paper poses a well-defined problem, whether the statistical reasoning holds, and whether the evidence supports its claims. Cite specific defects when flagging a paper for rejection.</p>
+
 <p><strong>Tier 3. Contribution and significance. </strong>Explain what the paper adds beyond prior work, how substantial the advance is, and why it matters for a method or an application. Show which assumptions the conclusion depends on, where the editor can check the evidence, and which issues need specialist judgment. An idea may merit further review even while its theory or implementation is developing.</p>
-<h3>Three stages of editorial review</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Three stages of editorial review</h3>
+
 <p>Your agent must support all three stages. Each case specifies which one to perform.</p>
+
 <p><strong>Initial screening. </strong>Summarize the contribution and explain whether the paper should advance to full review.</p>
+
 <p><strong>Substantive review. </strong>Examine the assumptions and evidence. Give authors specific feedback on strengths, limitations, and unresolved questions.</p>
+
 <p><strong>Post-review checking. </strong>Compare the revision with the earlier paper and reviewer comments. Show which changes address each concern and what remains unresolved.</p>
-<h3>Evaluation and community use</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Evaluation and community use</h3>
+
 <p>Organizers reserve a confidential set of evaluation papers. Shortlisted teams demonstrate their agents, discuss limitations, and may share their setup, prompts, and skill files. The panel considers the evidence across all three tiers and how useful the agent’s judgment would be to an editor. It forms its own judgments of the papers and discusses disagreements before selecting award recipients.</p>
+
 <p>The aim is to identify methods that the community can use and extend. A joint evaluation paper with participating teams may follow the challenge.</p>
-</section>
-<section id="agent-submission" class="reading-section" aria-labelledby="agent-submission-title">
-<header class="section-header">
-<h2 id="agent-submission-title">AI agent materials and submission</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20AI%20agent%20materials%20and%20submission" aria-label="Email feedback on AI agent materials and submission">Comment by email</a>
-</header>
-<h3>Development materials and access</h3>
+</div>
+
+<p class="mt-6"><a aria-label="Email feedback on AI Agent Challenge" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20AI%20Agent%20Challenge">Comment by email</a></p>
+</div></section><section aria-labelledby="agent-submission-title" class="scroll-mt-28" id="agent-submission"><div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="agent-submission-title">AI Agent Materials and Submission</h2>
+
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
+<h3 class="text-xl font-bold text-gray-900 pt-3">Development materials and access</h3>
+
 <p>The proposed sample package includes a paper, a manifest, available supplements, a review template, and submission examples. Sample papers may include public preprints and published work without quality labels. Revision cases also include the earlier paper and review comments.</p>
+
 <p>In the proposed layout, paper.pdf contains the paper, materials/ holds supplements, and manifest.json specifies the paper type, review stage, reproduction targets and tolerances, and permitted data and service access. Follow the access policy for each case. When retrieving literature, record the source URL, access time, passages used, and any author information recovered.</p>
-<h3>What to submit</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">What to submit</h3>
+
 <p>Submit one repository with a fixed final commit, a technical report, and a demonstration. Include a README with run instructions and model and tool versions, plus an environment lockfile or container. The latest valid submission before the deadline counts. Code and prompts stay fixed during scored evaluation. Organizers may rerun entries.</p>
+
 <p>The agent must complete a case without human intervention. The proposed single-command interface is shown below.</p>
-<pre><code>run_agent --input INPUT_DIR --output OUTPUT_DIR</code></pre>
-<div class="table-wrap">
-<table>
+
+<pre class="overflow-x-auto rounded-xl bg-white/60 p-4 text-sm"><code>run_agent --input INPUT_DIR --output OUTPUT_DIR</code></pre>
+
+<div class="overflow-x-auto rounded-xl">
+<table class="styled-table">
 <thead>
 <tr>
 <th scope="col">Proposed output</th>
@@ -221,17 +600,23 @@
 </tbody>
 </table>
 </div>
-<h3>Technical report and resources</h3>
+
+<h3 class="text-xl font-bold text-gray-900 pt-3">Technical report and resources</h3>
+
 <p>Explain how your agent defines scientific quality and contribution, handles uncertainty, and supports human review. Describe the models and prompts, tests on sample papers, costs, external assistance, and limitations. Discuss sensitivity to presentation, variability across runs, and the effect of online searches where relevant.</p>
+
 <p>The platform instructions will specify the submission channel. The proposed setup permits publicly accessible models and open-source components. Hosted services must be available to organizers under the case’s access policy. The proposed limit per paper is two hours and 1,000,000 combined input and output tokens, using CPUs and hosted models without a local GPU. Final resource limits, access policies, and output specifications will accompany the submission instructions.</p>
-</section>
-<section id="stock-list" class="reading-section" aria-labelledby="stock-list-title">
-<header class="section-header">
-<h2 id="stock-list-title">Pharmaceutical stock list</h2><a class="comment" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Pharmaceutical%20stock%20list" aria-label="Email feedback on Pharmaceutical stock list">Comment by email</a>
-</header>
+</div>
+
+<p class="mt-6"><a aria-label="Email feedback on AI agent materials and submission" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20AI%20agent%20materials%20and%20submission">Comment by email</a></p>
+</div></section><section aria-labelledby="stock-list-title" class="scroll-mt-28" id="stock-list"><div class="glass-card p-8 md:p-10">
+<h2 class="section-heading" id="stock-list-title">Pharmaceutical Stock List</h2>
+
+<div class="space-y-4 text-gray-700 text-base md:text-lg leading-relaxed">
 <p>The challenge uses the 60 tickered equity holdings in the November 6, 2026 holdings file for the SPDR S&amp;P Pharmaceuticals ETF (XPH). The list stays fixed throughout the challenge. Use the ticker from the daily template. All stock prices are quoted in U.S. dollars.</p>
-<div class="table-wrap">
-<table>
+
+<div class="overflow-x-auto rounded-xl">
+<table class="styled-table">
 <thead>
 <tr>
 <th scope="col">Ticker</th>
@@ -482,13 +867,133 @@
 </tbody>
 </table>
 </div>
-<p>Source: <a href="https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xph.xlsx">State Street XPH holdings file</a>, retrieved November 9, 2026. The issuer updates the linked file. The table above records the challenge basket.</p>
-</section>
+
+<p>Source: <a class="text-[#315f86] font-semibold" href="https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-xph.xlsx">State Street XPH holdings file</a>, retrieved November 9, 2026. The issuer updates the linked file. The table above records the challenge basket.</p>
 </div>
+
+<p class="mt-6"><a aria-label="Email feedback on Pharmaceutical stock list" class="text-sm text-[#315f86] font-semibold hover:underline" href="mailto:shihao.yang@isye.gatech.edu?subject=STAI-X%202027%20challenge%20preview%20%7C%20Pharmaceutical%20stock%20list">Comment by email</a></p>
+</div></section>
 </div>
-</div>
+<!-- Contact note -->
+<p class="text-center text-gray-600 text-base mt-4">
+            Please reach out to <a class="text-[#315f86] font-semibold" href="mailto:staix.contact@gmail.com">staix.contact@gmail.com</a> if you have any questions about the data challenge.
+        </p>
 </main>
-<footer>
-<div class="wrap footer-inner"><a href="https://statsupai.org/STAIX2027/">Official STAI-X 2027 conference website <span aria-hidden="true">↗</span></a><a href="#main">Back to top ↑</a>
+<footer class="mt-auto py-12 border-t border-gray-100 bg-white/80 backdrop-blur-md text-xs text-gray-500">
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<h3>STAI-X<span>'27</span></h3>
+<p>
+            To integrate statistics and artificial intelligence to accelerate trustworthy cross-domain discovery, innovation, and real-world impact.
+          </p>
 </div>
-</footer></body></html>
+<div class="footer-links">
+<h4>Pages</h4>
+<div class="footer-pages-grid">
+<a href="https://statsupai.org/STAIX2027/index.html">Home</a>
+<a href="#main">Challenge</a>
+<a href="https://statsupai.org/STAIX2027/organizers.html">Organizers</a>
+<a href="https://statsupai.org/STAIX2027/call-for-papers.html">Call for Papers &amp; Late-Breaking Extended Abstracts</a>
+<a href="https://statsupai.org/STAIX2027/submission-guide.html">Submission Guide</a>
+<a href="https://statsupai.org/STAIX2027/faq.html">FAQ</a>
+<a href="mailto:staix.contact@gmail.com">Contact</a>
+</div>
+</div>
+<div class="footer-contact" data-volunteers="">
+<h4>Volunteers</h4>
+
+<p>Siyuan Ping (Indiana University School of Medicine)</p>
+
+<p>Minghao Zhou (Indiana University School of Medicine)</p>
+</div>
+<div class="footer-contact">
+<h4>Contact</h4>
+<p>For inquiries about the conference:</p>
+<p><a href="mailto:staix.contact@gmail.com">staix.contact@gmail.com</a></p>
+<p style="margin-top: 16px;">University of Chicago<br/>Chicago, IL</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2027 STAI-X. All rights reserved.</p>
+<p>In association with <a href="https://StatsUpAI.org" style="color: #4682B4;">StatsUpAI.org</a></p>
+</div>
+</div>
+</footer>
+<script>
+      // Section rail: toggle + scroll-synced active state
+      (function() {
+        var rail = document.getElementById('section-rail');
+        if (!rail) return;
+        var toggle = document.createElement('button');
+        toggle.className = 'rail-toggle';
+        toggle.type = 'button';
+        toggle.setAttribute('aria-label', 'Toggle sidebar labels');
+        toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+        rail.insertBefore(toggle, rail.firstChild);
+        try {
+        } catch (e) {}
+        toggle.addEventListener('click', function() {
+          rail.classList.toggle('collapsed');
+          try {
+            localStorage.setItem('sectionRailCollapsed', rail.classList.contains('collapsed') ? '1' : '0');
+          } catch (e) {}
+        });
+        if (!('IntersectionObserver' in window)) return;
+        var links = {};
+        rail.querySelectorAll('a[data-target]').forEach(function(a) {
+          links[a.getAttribute('data-target')] = a;
+        });
+        var sections = Object.keys(links)
+          .map(function(id) { return document.getElementById(id); })
+          .filter(Boolean);
+        var setActive = function(id) {
+          Object.keys(links).forEach(function(k) {
+            var a = links[k];
+            if (k === id) {
+              a.classList.add('is-active');
+              a.setAttribute('aria-current', 'true');
+            } else {
+              a.classList.remove('is-active');
+              a.removeAttribute('aria-current');
+            }
+          });
+        };
+        var visible = new Map();
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) {
+              visible.set(e.target.id, e.intersectionRatio);
+            } else {
+              visible.delete(e.target.id);
+            }
+          });
+          if (visible.size === 0) return;
+          var topId = null, topRatio = -1;
+          visible.forEach(function(ratio, id) {
+            if (ratio > topRatio) { topRatio = ratio; topId = id; }
+          });
+          if (topId) setActive(topId);
+        }, { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+        sections.forEach(function(s) { observer.observe(s); });
+      })();
+    </script>
+
+<script>
+  document.getElementById('nav-toggle').addEventListener('click', function() {
+    var isOpen = document.getElementById('mobile-menu').classList.toggle('open');
+    this.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>
+<script>
+        document.querySelectorAll('.mobile-submenu-toggle').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var isOpen = this.nextElementSibling.classList.toggle('open');
+                this.setAttribute('aria-expanded', String(isOpen));
+                this.querySelector('svg').classList.toggle('rotate-180');
+            });
+        });
+    </script>
+</body>
+</html>
+
