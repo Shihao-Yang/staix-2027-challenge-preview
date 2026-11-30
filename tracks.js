@@ -23,7 +23,7 @@ function showTrack(index) {
 
 function followSection() {
   if (location.hash === '#stock-list') {
-    location.replace('stock-list.html');
+    location.replace('stock-list.html#stock-list');
     return;
   }
   const target = document.getElementById(location.hash.slice(1));
